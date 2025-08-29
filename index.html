@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Демократические революции в Восточной Европе и распад социалистического лагеря</title>
+  <link rel="shortcut icon" href="img/ico.png" type="image/png">
+  <style>
+    :root{
+      --bg: #0f1b2b;        /* фон страницы */
+      --card: #13243a;      /* фон карточек/контейнера */
+      --text: #eaf0f8;      /* основной текст */
+      --muted: #b7c3d6;     /* подписи/вторичный текст */
+      --gold: #d4af37;      /* акцент */
+      --shadow: 0 8px 22px rgba(0,0,0,.35);
+      --good: #51d68a;
+      --bad: #ff6b6b;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0; padding: 0;
+      background: url('./img/BG.png') no-repeat center/cover fixed;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--bg);
+      color: #fff; padding: 20px; text-align: center; margin-bottom: 20px;
+      border-bottom: 1px solid rgba(212,175,55,.35);
+      position: sticky; top: 0; z-index: 5;
+    }
+    header img { width: 65px; margin-right: 10px; vertical-align: middle; }
+    header h1 { display: inline-block; font-size: 22px; margin: 0; line-height: 1.25; }
+
+    .container { padding: 20px; max-width: 900px; margin: 0 auto; background: var(--card);
+      border-radius: 10px; box-shadow: var(--shadow); }
+
+    p { font-size: 18px; color: var(--text); line-height: 1.6; }
+    ul { margin-left: 20px; font-size: 18px; }
+    ul li { margin: 6px 0; }
+
+    h2 { color: #fff; margin-top: 20px; font-size: 25px; position: relative; }
+    h2::after{ content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius:999px; }
+
+    .image-container { text-align: center; margin: 16px 0; }
+    .image-container img { max-width: 100%; height: auto; border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+    .image-container img:hover { transform: scale(1.04); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45); }
+    .image-container .caption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+    @media (max-width: 880px){ .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background:#0f2136; border:1px solid rgba(212,175,55,.18); border-radius:12px; padding:14px; }
+
+    .callout{
+      border:1px solid rgba(212,175,55,.35);
+      background:#0a1524;
+      border-left:4px solid var(--gold);
+      border-radius:10px;
+      padding:12px 14px;
+      margin:12px 0;
+    }
+    .callout h3{ margin:0 0 6px 0; font-size:18px; color:var(--gold); letter-spacing:.3px; }
+    .muted{ color: var(--muted); font-size: 16px; }
+    .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background:#0a1524; border:1px solid rgba(212,175,55,.25); padding:2px 6px; border-radius:6px; }
+
+    /* Мини-практикум */
+    .btn{ padding: 10px 14px; background-color: transparent; border-radius: 8px;
+      border: 1px solid var(--gold); color: var(--text); cursor: pointer; transition: .2s ease;
+      display: inline-flex; align-items:center; justify-content:center; white-space: nowrap; }
+    .btn:hover{ background: rgba(212,175,55,.1); transform: translateY(-1px); }
+    .btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+    .form-control{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(212,175,55,.35);
+      background:#0a1524; color:var(--text); }
+    .q-row{ display:grid; grid-template-columns: minmax(0,1fr) auto; gap:10px; align-items:center; }
+    .q-row > *{ min-width: 0; }
+    .q-row-2{ grid-template-columns: repeat(2, minmax(0,1fr)) auto; }
+    .q-feedback{ margin-top:6px; font-size:.95rem; }
+    .ok{ color: var(--good); font-weight:600; }
+    .bad{ color: var(--bad); font-weight:600; }
+
+    @media (max-width: 700px){
+      .container{ padding: 16px; }
+      h2{ font-size:22px; }
+      p, ul{ font-size: 17px; }
+      .q-row{ grid-template-columns: 1fr; }
+      .q-row-2{ grid-template-columns: 1fr; }
+      .btn{ width:100%; }
+    }
+
+    footer { text-align: center; padding: 10px; background-color: var(--bg); color: #fff;
+      margin-top: 20px; border-top: 1px solid rgba(212,175,55,.35); }
+
+    /* Плавное появление секций */
+    section{ will-change: transform, opacity; }
+    .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .6s ease; }
+    .reveal.inview{ opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>1.2. Демократические революции в странах Восточной Европы и распад социалистического лагеря</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Распад социалистической системы</h2>
+      <p>Распад социалистической системы в Восточной Европе шёл по-разному. Там, где в период перестройки начались радикальные реформы и был признан <em>идеологический плюрализм</em>, переход прошёл относительно мирно.</p>
+    </section>
+
+    <section>
+      <h2>Польша: «Солидарность» и выборы</h2>
+      <p>С <strong>1988</strong> года усиливаются протесты против социалистической системы. Обществo требует реформ и легализации профсоюза <strong>«Солидарность»</strong> во главе с <strong>Лехом Валенсой</strong>. Выборы <strong>1989</strong> года показали падение авторитета ПОРП (Польская объединённая рабочая партия) и рост влияния оппозиции. Парламент изменил Конституцию и провозгласил Польшу демократическим правовым государством; ПОРП объявила о самороспуске.</p>
+      <div class="image-container">
+        <img src="./img/K1.png" alt="Лех Валенса и движение «Солидарность»">
+        <div class="caption">Польша: от переговоров «круглого стола» к победе «Солидарности»</div>
+      </div>
+      <p>В <strong>1990</strong> году на президентских выборах победил Лех Валенса.</p>
+    </section>
+
+    <section>
+      <h2>Румыния: падение режима Чаушеску</h2>
+      <p>В декабре <strong>1989</strong> года расстрел демонстрации в Тимишоаре приводит к общенациональному восстанию. Армия переходит на сторону протестующих. Режим <strong>Николае Чаушеску</strong> падает, по приговору суда Чаушеску и его жена расстреляны. Власть переходит к <em>Фронту национального спасения</em>; в <strong>1990</strong> году его лидер <strong>Ион Илиеску</strong> избран президентом.</p>
+      <div class="image-container">
+        <img src="./img/K2.png" alt="События в Румынии, 1989">
+        <div class="caption">Румыния: самый кровавый разрыв с режимом</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Германия: падение стены и объединение</h2>
+      <p>В <strong>ноябре 1989</strong> пала <strong>Берлинская стена</strong>, фактически открыв границу между ФРГ и ГДР. <strong>Сентябрь 1990, Москва</strong> — подписан договор об объединении двух немецких государств в единую <strong>Федеративную Республику Германию</strong>.</p>
+      <div class="image-container">
+        <img src="./img/K3.png" alt="Падение Берлинской стены">
+        <div class="caption">Берлин, ноябрь 1989: символический конец разделения Европы</div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K4.png" alt="Договор об объединении Германии, Москва, 1990">
+        <div class="caption">«Договор два плюс четыре»: международные гарантии объединения</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Югославия: распад и войны</h2>
+      <p>Перемены в Югославии сопровождались ростом национализма и сепаратизма. В <strong>1991–1992</strong> годах федерация распалась: независимыми стали <em>Словения, Хорватия, Босния и Герцеговина, Македония</em> (в составе остались Сербия и Черногория). Последовали войны, этнические чистки, ввод миротворцев ООН. В <strong>1999</strong> году НАТО бомбардировало Югославию. По референдуму <strong>2006</strong> года Черногория отделилась от Сербии.</p>
+      <div class="image-container">
+        <img src="./img/K5.png" alt="Карта распада Югославии">
+        <div class="caption">Балканы в 1990-е: череда конфликтов и новых границ</div>
+      </div>
+      <div class="image-container">
+        <img src="./img/K6.png" alt="Босния и Герцеговина: гражданская война">
+        <div class="caption">Босния и Герцеговина: религиозно-этнический конфликт 1992–1995</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Чехословакия: «бархатный развод»</h2>
+      <p>Для решения нацвопроса выбран мирный путь: по итогам референдума <strong>1992</strong> года подготовлен раздел, и <strong>1 января 1993</strong> появились два государства — <strong>Чехия</strong> и <strong>Словакия</strong>.</p>
+      <div class="image-container">
+        <img src="./img/K7.png" alt="Раздел Чехословакии, 1993">
+        <div class="caption">«Бархатный развод»: образцовая процедура разделения</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Регион после перемен</h2>
+      <p>Итогом мирных революций стал выбор европейской интеграции: многие страны вступили в <strong>ЕС</strong> и <strong>НАТО</strong>. Быстрый переход к рынку сопровождался инфляцией, безработицей, падением уровня жизни и социальным расслоением; электоральная поддержка реформаторов колебалась.</p>
+      <div class="image-container">
+        <img src="./img/K8.png" alt="Центральная и Восточная Европа на карте ЕС и НАТО">
+        <div class="caption">Центральная и Восточная Европа: курс на ЕС и НАТО</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Толкование терминов</h2>
+      <ul>
+        <li><strong>Многопартийность</strong> — конституционный принцип политической жизни и выражение идеологического плюрализма.</li>
+        <li><strong>Этнический конфликт</strong> — столкновение групп, принадлежащих к разным этносам, часто соседствующим в одном государстве.</li>
+      </ul>
+    </section>
+
+    <!-- ===== Мини-практикум ===== -->
+    <section id="quiz">
+      <h2>Мини-практикум: события и причинно-следственные связи</h2>
+      <div class="card">
+
+        <div class="q-item">
+          <p><strong>1.</strong> С какого года усилились массовые протесты в <span class="kbd">Польше</span>?</p>
+          <div class="q-row">
+            <input id="q1" type="text" inputmode="numeric" placeholder="Например: 1988" class="form-control">
+            <button class="btn" onclick="checkQ1()">Проверить</button>
+          </div>
+          <div id="q1fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>2.</strong> Кто возглавлял профсоюз <span class="kbd">«Солидарность»</span>?</p>
+          <div class="q-row">
+            <select id="q2" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="walesa">Лех Валенса</option>
+              <option value="ceausecu">Николае Чаушеску</option>
+              <option value="iliescu">Ион Илиеску</option>
+            </select>
+            <button class="btn" onclick="checkQ2()">Проверить</button>
+          </div>
+          <div id="q2fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>3.</strong> В каком году <span class="kbd">Лех Валенса</span> победил на президентских выборах в Польше?</p>
+          <div class="q-row">
+            <input id="q3" type="text" inputmode="numeric" placeholder="Например: 1990" class="form-control">
+            <button class="btn" onclick="checkQ3()">Проверить</button>
+          </div>
+          <div id="q3fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>4.</strong> Что произошло в <span class="kbd">ноябре 1989</span>?</p>
+          <div class="q-row">
+            <select id="q4" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="wall">Падение Берлинской стены</option>
+              <option value="moscow_treaty">Подписание договора об объединении Германии</option>
+              <option value="romania_uprising">Начало восстания в Румынии</option>
+            </select>
+            <button class="btn" onclick="checkQ4()">Проверить</button>
+          </div>
+          <div id="q4fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>5.</strong> Договор об объединении Германии был подписан в <em>_____</em> году в городе <em>_____</em>.</p>
+          <div class="q-row q-row-2">
+            <input id="q5y" type="text" inputmode="numeric" placeholder="Год (напр. 1990)" class="form-control">
+            <input id="q5c" type="text" placeholder="Город (напр. Москва)" class="form-control">
+            <button class="btn" onclick="checkQ5()">Проверить</button>
+          </div>
+          <div id="q5fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>6.</strong> В какие годы произошёл <span class="kbd">распад Югославии</span> (первый этап независимостей)?</p>
+          <div class="q-row">
+            <select id="q6" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="9192">1991–1992</option>
+              <option value="8990">1989–1990</option>
+              <option value="9394">1993–1994</option>
+            </select>
+            <button class="btn" onclick="checkQ6()">Проверить</button>
+          </div>
+          <div id="q6fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>7.</strong> Кто наносил авиаудары по Югославии в <span class="kbd">1999</span> году?</p>
+          <div class="q-row">
+            <select id="q7" class="form-control">
+              <option value="">— выберите —</option>
+              <option value="nato">НАТО</option>
+              <option value="un">ООН</option>
+              <option value="osce">ОБСЕ</option>
+            </select>
+            <button class="btn" onclick="checkQ7()">Проверить</button>
+          </div>
+          <div id="q7fb" class="q-feedback"></div>
+        </div>
+
+        <hr style="border:none; height:1px; background:linear-gradient(90deg, transparent, rgba(212,175,55,.6), transparent); margin:12px 0;">
+
+        <div class="q-item">
+          <p><strong>8.</strong> Какие структуры стали главными ориентирами интеграции стран региона в 1990-е?</p>
+          <div class="q-row">
+            <label style="display:flex;gap:10px;align-items:center;">
+              <input type="checkbox" id="q8eu"> ЕС
+            </label>
+            <label style="display:flex;gap:10px;align-items:center;">
+              <input type="checkbox" id="q8nato"> НАТО
+            </label>
+            <label style="display:flex;gap:10px;align-items:center;">
+              <input type="checkbox" id="q8asean"> АСЕАН
+            </label>
+            <label style="display:flex;gap:10px;align-items:center;">
+              <input type="checkbox" id="q8cis"> СНГ
+            </label>
+            <button class="btn" onclick="checkQ8()">Проверить</button>
+          </div>
+          <div id="q8fb" class="q-feedback"></div>
+        </div>
+
+      </div>
+      <p class="muted" style="margin-top:10px;">Подсказка: разделы «Польша», «Германия», «Югославия», «Регион после перемен».</p>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025–2026 Блочный проект GPT/Leader — «Восточная Европа: демократические революции и интеграция»
+  </footer>
+
+  <script>
+    // Вспомогательные
+    function normCity(s){
+      return (s||'').toString().trim().toLowerCase()
+        .replace('г.','').replace('город','').trim();
+    }
+
+    // Проверки
+    function checkQ1(){
+      const v = (document.getElementById('q1').value||'').trim();
+      const fb = document.getElementById('q1fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Введите год.</span>'; return; }
+      if(v === '1988'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Массовые протесты стартовали в <strong>1988</strong> году.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подумайте о событиях накануне выборов 1989 года.';
+      }
+    }
+
+    function checkQ2(){
+      const v = document.getElementById('q2').value;
+      const fb = document.getElementById('q2fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(v === 'walesa'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Лех Валенса — лидер «Солидарности».';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подсказка: нобелевский лауреат мира из Гданьска.';
+      }
+    }
+
+    function checkQ3(){
+      const v = (document.getElementById('q3').value||'').trim();
+      const fb = document.getElementById('q3fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Введите год.</span>'; return; }
+      if(v === '1990'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Валенса победил на выборах в <strong>1990</strong> году.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Это первый посткоммунистический президент Польши в 1990 г.';
+      }
+    }
+
+    function checkQ4(){
+      const v = document.getElementById('q4').value;
+      const fb = document.getElementById('q4fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(v === 'wall'){
+        fb.innerHTML = '<span class="ok">Верно!</span> В <strong>ноябре 1989</strong> пала Берлинская стена.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Подумайте о символе разделения Европы.';
+      }
+    }
+
+    function checkQ5(){
+      const y = (document.getElementById('q5y').value||'').trim();
+      const c = normCity(document.getElementById('q5c').value);
+      const fb = document.getElementById('q5fb');
+      if(!y || !c){ fb.innerHTML = '<span class="bad">Заполните оба поля.</span>'; return; }
+      const okY = (y === '1990');
+      const okC = (c === 'москва' || c === 'москве');
+      if(okY && okC){
+        fb.innerHTML = '<span class="ok">Верно!</span> Договор подписан в <strong>1990</strong> году в <strong>Москве</strong>.';
+      } else {
+        let hint = 'Подумайте о столице СССР и годе сразу после падения стены.';
+        fb.innerHTML = '<span class="bad">Есть неточности.</span> ' + hint;
+      }
+    }
+
+    function checkQ6(){
+      const v = document.getElementById('q6').value;
+      const fb = document.getElementById('q6fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(v === '9192'){
+        fb.innerHTML = '<span class="ok">Верно!</span> Первый этап распада пришёлся на <strong>1991–1992</strong> годы.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Сосредоточьтесь на начале 1990-х.';
+      }
+    }
+
+    function checkQ7(){
+      const v = document.getElementById('q7').value;
+      const fb = document.getElementById('q7fb');
+      if(!v){ fb.innerHTML = '<span class="bad">Сделайте выбор.</span>'; return; }
+      if(v === 'nato'){
+        fb.innerHTML = '<span class="ok">Верно!</span> В <strong>1999</strong> году бомбардировки осуществляло <strong>НАТО</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Речь не об организации ООН или ОБСЕ.';
+      }
+    }
+
+    function checkQ8(){
+      const eu = document.getElementById('q8eu').checked;
+      const nato = document.getElementById('q8nato').checked;
+      const asean = document.getElementById('q8asean').checked;
+      const cis = document.getElementById('q8cis').checked;
+      const fb = document.getElementById('q8fb');
+      if(eu && nato && !asean && !cis){
+        fb.innerHTML = '<span class="ok">Верно!</span> Интеграционные ориентиpы — <strong>ЕС</strong> и <strong>НАТО</strong>.';
+      } else {
+        fb.innerHTML = '<span class="bad">Неверно.</span> Вспомните, какие структуры расширялись на восток в 1990-е.';
+      }
+    }
+
+    // Плавное появление
+    const sections = Array.from(document.querySelectorAll('section'));
+    sections.forEach(s => s.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('inview'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
